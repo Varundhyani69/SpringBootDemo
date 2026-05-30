@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 export const CreatePost = () => {
     const [loading,setLoading] = useState(false);
     const [data, setData] = useState({
@@ -13,6 +14,7 @@ export const CreatePost = () => {
             [e.target.name]:e.target.value
         });
     }
+    const navigate = useNavigate();
     const handleSubmit =  async (e) => {
         e.preventDefault();
         if (!data.title || !data.content || !data.author) {
@@ -27,6 +29,7 @@ export const CreatePost = () => {
             console.log(error);
         }finally{
             setLoading(false);
+            navigate('/');
         }
     }
   return (

@@ -17,14 +17,25 @@ const PostList = () => {
     }
     fetchPosts();
   },[])
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(
+        `http://localhost:8080/api/posts/${id}`
+      );
+
+      setPosts(posts.filter(post => post.id !== id));
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className='flex justify-center items-center'>
       <div className='w-250 shadow-lg rounded-xl'>
         <div className='ml-6'>
           <h1 className='font-bold text-2xl mt-15 '>Latest Posts</h1>
-          <div>
+          <div className='mt-5'>
             {posts.map((curr) => (
-              <Post key={curr.id} curr={curr} />
+              <Post key={curr.id} curr={curr} onDelete={handleDelete} />
             ))}
           </div>
         </div>
